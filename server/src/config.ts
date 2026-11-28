@@ -1,5 +1,6 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { normalizeServiceKey } from './holidays.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..', '..');
@@ -29,6 +30,8 @@ export interface Config {
   corsOrigins: Set<string>;
   webDir: string;
   holidaysFile: string;
+  /** 공공데이터포털 특일 정보 API 인증키. 비면 내장 JSON 만 쓴다 (D-027) */
+  holidayApiKey: string;
   migrationsDir: string;
   backup: { dir: string; hour: number; keep: number; enabled: boolean };
   tokenIdleDays: number;
@@ -109,6 +112,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     ]),
     webDir: env.WEB_DIR ?? path.join(root, 'web', 'dist'),
     holidaysFile: env.HOLIDAYS_FILE ?? path.join(root, 'data', 'holidays-kr.json'),
+    holidayApiKey: normalizeServiceKey(env.HOLIDAY_API_KEY ?? ''),
     migrationsDir: env.MIGRATIONS_DIR ?? path.join(root, 'server', 'migrations'),
     backup: {
       dir: env.BACKUP_DIR ?? path.join(root, 'backups'),

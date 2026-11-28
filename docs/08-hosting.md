@@ -50,6 +50,7 @@ docker compose logs -f
 | `BACKUP_HOUR`, `BACKUP_KEEP` | 백업 시각(KST)·보관 개수 (기본 4시, 30개) |
 | `HISTORY_KEEP` | 칸당 이력 개수 (기본 100) |
 | `ANDROID_CERT_SHA256` | Play 앱 서명 지문 (07-release 5.4) |
+| `HOLIDAY_API_KEY` | [공공데이터포털 특일 정보](https://www.data.go.kr/data/15012690/openapi.do) 인증키 (일반 인증키, 인코딩·디코딩 둘 다 됨). 비면 내장 JSON만 씀 (D-027) |
 | `PUID`, `PGID` | 컨테이너 실행 사용자 (`./backups` 쓰기 권한) |
 
 `.env.example`에는 없지만 서버가 읽는 값 (`server/src/config.ts`):
@@ -92,6 +93,7 @@ docker compose logs --tail 50 deskcal                            # 마이그레�
 
 - 002 마이그레이션(사용자별 달력, F16)은 기존 달력을 `ADMIN_EMAILS` 첫 번째 이메일(비어 있으면 `ALLOWED_EMAILS` 첫 번째)에게 넘긴다. 업데이트 전에 이 값이 본인 이메일인지 확인한다.
 - 다른 이메일로 로그인했던 기기는 다시 로그인해야 하고, 빈 달력에서 시작한다.
+- 004 마이그레이션(F20)은 `api_holidays` 표만 새로 만든다. `HOLIDAY_API_KEY`를 넣었으면 업데이트 뒤 `docker compose logs deskcal | grep 공휴일`로 받기 결과를 본다.
 
 ## 5. 백업과 복원
 

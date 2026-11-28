@@ -53,6 +53,7 @@ export interface App {
   devices: DeviceStore;
   users: UserStore;
   hub: Hub;
+  holidays: HolidayService;
 }
 
 /** 연결된 WebSocket 관리 및 방송 */
@@ -546,5 +547,5 @@ export async function buildApp(opts: AppOptions): Promise<App> {
     });
   }
 
-  return { app, sync, devices, users, hub };
+  return { app, sync, devices, users, hub, holidays };
 }

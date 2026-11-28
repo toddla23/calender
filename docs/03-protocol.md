@@ -23,7 +23,7 @@
 | `POST /api/sync/push` | 필요 | op 보내기 (2.1) |
 | `GET /api/sync/pull?since=N` | 필요 | 변경 받기 (2.3) |
 | `GET /api/notes/:date/history` | 필요 | 칸 이력 |
-| `GET /api/holidays` | 필요 | 공휴일 (고정 + 임시) |
+| `GET /api/holidays` | 필요 | 공휴일 (API·내장 + 임시, 02-architecture "공휴일 데이터") |
 | `POST /api/holidays` · `DELETE /api/holidays/:date` | `ADMIN_EMAILS` | 임시공휴일 추가 · 삭제 |
 | `GET /api/export` · `POST /api/import` | 필요 | JSON 내보내기 · 가져오기 (6절) |
 | `POST /api/widget/link` | 필요 | 위젯 연결 코드 만들기 `{challenge}` → `{code}` (1.4) |
@@ -133,7 +133,7 @@ Google 쪽에는 웹 애플리케이션 클라이언트 하나만 있으면 된�
 |---|---|
 | `{type:'hello', lastSeq}` | 연결 직후. 내 달력의 마지막 변경 번호. 클라이언트가 놓친 게 있는지 판단한다 |
 | `{type:'note', seq, note}` | 내 달력의 칸 하나가 바뀜 (같은 사용자의 기기에만 감) |
-| `{type:'holidays'}` | 임시공휴일이 바뀜 → 공휴일을 다시 받는다 (모든 사용자에게 감) |
+| `{type:'holidays'}` | 임시공휴일이 바뀌거나 API에서 받은 공휴일이 바뀜 → 공휴일을 다시 받는다 (모든 사용자에게 감) |
 
 ## 3. 클라이언트 큐
 

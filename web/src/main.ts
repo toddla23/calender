@@ -51,7 +51,10 @@ async function main() {
       .join(', ');
   const cal = new CalendarView($('grid'), $('title'), engine, (date, cell) => editor.open(date, cell));
   const editor = new Editor(engine, holidayName, (date) => void showHistory(platform.api, engine, date));
-  cal.build();
+  const row = platform.todayRow?.() ?? null;
+  if (row === null) cal.build();
+  else cal.setTodayRow(row);
+  document.addEventListener('deskcal:today-row', (e) => cal.setTodayRow((e as CustomEvent<number | null>).detail));
 
   function renderStatus() {
     const s: Status = engine.status;

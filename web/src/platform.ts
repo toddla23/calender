@@ -14,6 +14,8 @@ export interface Platform {
   /** 저장된 로그인 정보가 확실히 없으면 false (웹은 HttpOnly 쿠키라 알 수 없음 → undefined) */
   hasCredentials?(): boolean;
   settingsExtras?: SettingsExtras;
+  /** 오늘 기준 보기의 줄 (윈도우 앱만, F21). null 이면 달 기준. 바뀌면 document 에 'deskcal:today-row' 이벤트 */
+  todayRow?(): number | null;
 }
 
 export const isTauri = () => '__TAURI_INTERNALS__' in window;

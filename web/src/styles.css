@@ -264,6 +264,17 @@ button {
 .cell.sat:not(.holiday) .day {
   color: var(--sat);
 }
+.mon {
+  flex: none;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #fff;
+  background: var(--today-ring);
+  border-radius: 4px;
+  padding: 0 4px;
+  text-shadow: none;
+}
 .cell.out > * {
   opacity: 0.45;
 }
@@ -643,6 +654,13 @@ html[data-platform='tauri'] .cell:nth-child(7n) {
 }
 html[data-platform='tauri'] .cell:nth-last-child(-n + 7) {
   border-bottom: 0;
+}
+/* 오늘 기준 보기의 달 경계선 (F21). 격자선 자리에 그려서 칸 사이에서 끊기지 않고, 투명 배경에서도 보인다 */
+html[data-platform='tauri'] .cell.mb-bottom {
+  border-bottom: 2px solid var(--today-ring);
+}
+html[data-platform='tauri'] .cell.mb-right {
+  border-right: 2px solid var(--today-ring);
 }
 html[data-platform='tauri'] .cell[data-color='red'] { background: color-mix(in srgb, var(--c-red) var(--a), transparent); }
 html[data-platform='tauri'] .cell[data-color='orange'] { background: color-mix(in srgb, var(--c-orange) var(--a), transparent); }

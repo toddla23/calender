@@ -106,6 +106,8 @@ data/holidays-kr.json  2025~2030 공휴일
 
 웹 쪽에서 플랫폼 차이는 `web/src/platform.ts`(브라우저)와 `web/src/platform-tauri.ts`(윈도우 앱)로 나뉜다.
 
+달력 보기(F21, D-028): 윈도우 앱 설정 `todayRow`(`null` = 달 기준, 0~5 = 오늘이 든 주를 그 줄에)를 `Platform.todayRow()`로 넘기고, 바꾸면 `deskcal:today-row` 이벤트로 `CalendarView.setTodayRow()`를 부른다. 오늘 기준 42칸은 `rollingCells()`(`web/src/dates.ts`)가 만들고, 자정 타이머가 주가 바뀐 것을 보면 그리드를 다시 만든다.
+
 ## 보안
 
 - 모든 API·WebSocket 은 인증 필수 (정적 파일, `/healthz`, `/about`·`/privacy`·`/terms` 만 공개)

@@ -17,6 +17,8 @@ export interface DesktopSettings {
   fontSize: number; // 메모 글자 크기(px)
   locked: boolean;
   mode: 'desktop' | 'bottom' | 'normal';
+  /** 달력 보기 (F21): null = 달 기준, 0~5 = 오늘이 든 주를 그 줄(0부터)에 */
+  todayRow: number | null;
   /** 윈도우 시작 시 자동 실행을 기본값(켬)으로 한 번 맞췄는지. 그 뒤로는 사용자가 설정에서 고른 대로 둔다 */
   autostartDefaulted: boolean;
 }
@@ -29,6 +31,7 @@ const DEFAULTS: DesktopSettings = {
   fontSize: 12.5,
   locked: false,
   mode: 'desktop',
+  todayRow: null,
   autostartDefaulted: false,
 };
 
@@ -142,6 +145,7 @@ export async function createTauriPlatform(): Promise<Platform> {
       await invoke('token_set', { token });
     },
     hasCredentials: () => !!token,
+    todayRow: () => settings.todayRow,
     async clearLocal() {
       token = null;
       await invoke('token_set', { token: null });
@@ -229,6 +233,19 @@ export async function createTauriPlatform(): Promise<Platform> {
           void invoke('set_editing', { editing: true });
         });
 
+        const view = h(
+          'select',
+          {},
+          h('option', { value: '' }, '달 기준 (1일이 든 주부터)'),
+          ...[0, 1, 2, 3, 4, 5].map((r) => h('option', { value: String(r) }, `오늘 기준: 오늘을 ${r + 1}번째 줄에`)),
+        );
+        view.value = settings.todayRow === null ? '' : String(settings.todayRow);
+        view.addEventListener('change', async () => {
+          settings.todayRow = view.value === '' ? null : Number(view.value);
+          document.dispatchEvent(new CustomEvent('deskcal:today-row', { detail: settings.todayRow }));
+          await save();
+        });
+
         const auto = h('input', { type: 'checkbox' });
         invoke<boolean>('autostart_get').then((v) => (auto.checked = v));
         auto.addEventListener('change', async () => {
@@ -251,6 +268,7 @@ export async function createTauriPlatform(): Promise<Platform> {
             field('글자색', ...colorField('textColor', dark ? '#e8e8ee' : '#1d1d22', '자동')),
             field('배경 불투명도', opacity, opacityLabel),
             field('글자 크기', font),
+            field('달력 보기', view),
             field('표시 방식', mode),
             field('위치·크기 잠금', lock),
             field('윈도우 시작 시 자동 실행', auto),
